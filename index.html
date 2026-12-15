@@ -806,7 +806,7 @@ SP.kaydet = function () { clearTimeout(kayitZamanlayici); kayitZamanlayici = set
 window.addEventListener('pagehide', () => SP.hemenKaydet());
 SP.durum = durumYukle();
 
-SP.SURUM = '1.1.2';
+SP.SURUM = '1.2.1';
 /* ---- etkinlikler/merkez.js ---- */
 /* =====================================================================
  * Etkinlikler: tam ekran merkez, oyun kabuğu
@@ -3333,7 +3333,9 @@ SP.TIMSAH_GORSEL = {"buyuk": "data:image/webp;base64,UklGRgokAABXRUJQVlA4WAoAAAA
         if (!kaydet()) return;
         if (!g.value) { yazi.textContent = 'Önce güncelleme adresini girin.'; g.focus(); return; }
         yazi.textContent = 'Denetleniyor…'; uygulamaya({ tur: 'denetle' });
-      } }, 'Güncellemeleri denetle')), yazi);
+      } }, 'İnternetten denetle'),
+        UYG.usb ? el('button', { class: 'etk-btn', onclick: () => { yazi.textContent = 'USB bellek aranıyor…'; uygulamaya({ tur: 'usb' }); } }, 'USB’den güncelle') : null),
+      UYG.usb ? el('p', { class: 'etk-ipucu', style: { marginTop: '12px' } }, 'Okul ağı izin vermiyorsa güncelleme zip dosyasını USB belleğe kopyalayıp takın.') : null, yazi);
   }
 
   /* ---------- Öğretmen ekranı ---------- */
