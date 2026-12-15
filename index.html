@@ -806,7 +806,7 @@ SP.kaydet = function () { clearTimeout(kayitZamanlayici); kayitZamanlayici = set
 window.addEventListener('pagehide', () => SP.hemenKaydet());
 SP.durum = durumYukle();
 
-SP.SURUM = '1.1.0';
+SP.SURUM = '1.1.2';
 /* ---- etkinlikler/merkez.js ---- */
 /* =====================================================================
  * Etkinlikler: tam ekran merkez, oyun kabuğu
@@ -3316,12 +3316,13 @@ SP.TIMSAH_GORSEL = {"buyuk": "data:image/webp;base64,UklGRgokAABXRUJQVlA4WAoAAAA
     if (!UYG) return null;
     const a = SP.durum.ayar, yazi = guncellemeYazi = el('div', { class: 'etk-ipucu', role: 'status' });
     const g = el('input', { type: 'text', inputmode: 'url', placeholder: 'https://kullaniciadi.github.io/sinif-etkinlikleri/', maxlength: 300, spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Güncelleme adresi' });
-    g.value = UYG.sabitAdres || a.guncelleme || ''; g.readOnly = !!UYG.sabitAdres;
+    const varsayilan = UYG.varsayilanAdres || '';
+    g.value = UYG.sabitAdres || a.guncelleme || varsayilan; g.readOnly = !!UYG.sabitAdres;
     const kaydet = () => {
       if (UYG.sabitAdres) return true;
       const v = adresDuzelt(g.value);
       if (g.value.trim() && !v) { yazi.textContent = 'Adres https:// ile başlayan bir internet adresi olmalı.'; g.focus(); return false; }
-      a.guncelleme = g.value = v; SP.hemenKaydet(); uygulamayaAdres(); return true;
+      a.guncelleme = v === varsayilan ? '' : v; g.value = v || varsayilan; SP.hemenKaydet(); uygulamayaAdres(); return true;
     };
     g.addEventListener('change', kaydet);
     return el('section', { class: 'og-kart' }, el('h2', null, 'Güncelleme'),
